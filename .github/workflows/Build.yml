@@ -12,6 +12,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10'
+      - name: Sort files into folders
+        run: |
+          J=src/main/java/com/example/motionblur
+          R=src/main/resources
+          A=$R/assets/motionblur
+          mkdir -p $J/mixin $A/lang $A/shaders/core
+          mv GameRendererMixin.java $J/mixin/
+          mv MotionBlur.java MotionBlurClient.java $J/
+          mv fabric.mod.json motionblur.mixins.json $R/
+          mv en_us.json $A/lang/
+          mv motion_blur.* $A/shaders/core/
+          sed -i '/Flat layout/,$d' build.gradle
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with:
