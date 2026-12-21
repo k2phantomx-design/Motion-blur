@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "motionblur",
+  "version": "1.0.0",
+  "name": "Motion Blur",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.motionblur.MotionBlurClient"] },
+  "mixins": ["motionblur.mixins.json"],
+  "depends": { "minecraft": "1.21.1", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}
